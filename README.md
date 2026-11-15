@@ -25,7 +25,7 @@ straight-line distance and the report lists it as a known caveat.
 ```
 prep ──> coverage
   └────> score ──> Q1 ──> Q2 ──> Q3
-                    └─────────────^   (Q1 blocks + Q2 residuals feed Q3)
+                    └─────────────^   (Q1 blocks + Q2's density call feed Q3)
 ```
 
 ## Hand-off files
@@ -55,11 +55,14 @@ CRS is EPSG:3414. Column contracts are in each plan; H1–H8 are the hand-off ID
 | `output/processed/q1_neighbours.rds`, `q1_blocks.csv` | H3 | Q1 | Q2, Q3 |
 | `output/processed/q1_lisa.csv` | | Q1 | Q1 memo, report |
 | `output/processed/q1_outliers.csv` | H6 | Q1 | Q3 (stops if it lists any subzone) |
-| `output/processed/q2_residuals.csv`, `q2_adjusted_scores.csv` | H7 | Q2 | Q3 |
+| `output/processed/q2_adjusted_scores.csv` | H7 | Q2 | Q3 (only if Q2 calls for adjusted scores) |
 | `output/processed/q3_clusters.csv` | H8 | Q3 | Q3 (tests, profiles) |
 
 The rest of H6 (the Q1 memo) and of H7 (density share, raw-or-adjusted call) are
-`data/output/tables/q1_memo.csv` and `data/output/tables/q2_density_share.csv`.
+`data/output/tables/q1_memo.csv` and `data/output/tables/q2_density_share.csv`. H7's
+residual file, `q2_residuals.csv`, fed only Q3's H₀(b), which was switched off on
+2026-11-15 (it rejects by construction); its code is kept as comments marked
+`[H0(b) off]`.
 
 H2 `residential_set.csv` must hold all 332 subzones with `subzone_c` and a
 `residential` column of `TRUE`/`FALSE` (0/1 is coerced; anything else stops the

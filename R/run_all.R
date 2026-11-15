@@ -5,7 +5,7 @@
 # data/output/ (interim, processed, tables, figures) is regenerated.
 #
 # Stages run in dependency order: the score feeds Q1-Q3, Q1's contiguity
-# blocks and Q2's residuals feed Q3. Add new scripts to the matching stage.
+# blocks and Q2's density call feed Q3. Add new scripts to the matching stage.
 
 stages <- list(
   prep = c(
@@ -42,13 +42,13 @@ stages <- list(
     "R/05_q2_regression/02_covariates.R",       # elderly share, housing mix, controls
     "R/05_q2_regression/03_ols.R",              # OLS, VIF, one-sided tests (C3)
     "R/05_q2_regression/04_spatial_model.R",    # residual tests, spatial error / lag (C4)
-    "R/05_q2_regression/05_handoff.R"           # density share, adjusted scores, residuals (H7)
+    "R/05_q2_regression/05_handoff.R"           # density share, adjusted scores (H7)
   ),
   q3       = c(                                 # R/06_q3_typology/  (Coltrane)
-    "R/06_q3_typology/01_inputs.R",             # z-scored scores, blocks, town group, residuals
+    "R/06_q3_typology/01_inputs.R",             # z-scored scores, blocks, town group
     "R/06_q3_typology/02_choose_k.R",           # elbow + silhouette, simulation check (D3)
     "R/06_q3_typology/03_stability.R",          # block bootstrap, H8 clusters (D3)
-    "R/06_q3_typology/04_tests.R",              # H0(a) and H0(b) block permutations (D4, D5)
+    "R/06_q3_typology/04_tests.R",              # H0(a) block permutation (D4; D5 switched off)
     "R/06_q3_typology/05_profiles.R"            # profiles, names, maps (D6)
   )
 )
