@@ -55,7 +55,7 @@ CRS is EPSG:3414. Column contracts are in each plan; H1–H8 are the hand-off ID
 | `output/processed/q1_neighbours.rds`, `q1_blocks.csv` | H3 | Q1 | Q2, Q3 |
 | `output/processed/q1_lisa.csv` | | Q1 | Q1 memo, report |
 | `output/processed/q1_outliers.csv` | H6 | Q1 | Q3 (stops if it lists any subzone) |
-| `output/processed/q2_adjusted_scores.csv` | H7 | Q2 | Q3 (only if Q2 calls for adjusted scores) |
+| `output/processed/q2_adjusted_scores.csv` | H7 | Q2 | Q3 (always read; used only if Q2 calls for adjusted scores) |
 | `output/processed/q3_clusters.csv` | H8 | Q3 | Q3 (tests, profiles) |
 
 The rest of H6 (the Q1 memo) and of H7 (density share, raw-or-adjusted call) are

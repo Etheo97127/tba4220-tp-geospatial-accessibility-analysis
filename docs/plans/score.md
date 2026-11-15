@@ -27,7 +27,7 @@ Owner: Qu Haotian. Code: `R/01_prep/`, `R/03_score/`. On the critical path: Q1-Q
 - [x] Radius variants (A8, part): 800 m and 1.2 km composites with rank agreement in `data/output/tables/score_robustness.csv`
 - [x] Freeze v1 (A8): decisions agreed 2026-11-09 and H2 published; score reruns unchanged; tagged `score-v1`. From here a change to `score_subzone.rds` needs a dated note in `docs/consideration.md` and a rerun of Q1–Q3
 - [x] Coverage check write-up, in the data and score section (A9)
-- [x] A9 data and score section: `report/sections/02_data_and_score.Rmd`; every number read from `data/output/tables` and `data/output/processed`
+- [x] A9 data and score section: Data in `report/sections/03_data.Rmd`, Methods 4.1–4.2 in `04_methods.Rmd`, Analysis 5.1–5.2 in `05_analysis.Rmd`; every number read from `data/output/tables` and `data/output/processed`
 
 Next:
 - Tell Q3: food services, retail and food retail correlate 0.84–0.88 across the 201

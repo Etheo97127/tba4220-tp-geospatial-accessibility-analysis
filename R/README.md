@@ -109,8 +109,7 @@ stage; the report reads its tables, figures and `proc/subzone_quality_flag.csv`.
 ## 06_q3_typology/ — kinds of neighbourhood
 
 **Upstream:** 01_prep (residential set, planning areas), `ext/town_maturity.csv`, 03_score,
-04_q1_spatial (blocks, outliers), 05_q2_regression (residuals, adjusted scores, raw / adjusted
-call). **Feeds:** the report.
+04_q1_spatial (blocks, outliers), 05_q2_regression (adjusted scores, raw / adjusted call). **Feeds:** the report.
 
 | Script | Purpose | Inputs | Outputs |
 |---|---|---|---|
