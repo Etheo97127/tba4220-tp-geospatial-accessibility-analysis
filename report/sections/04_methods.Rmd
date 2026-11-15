@@ -18,11 +18,13 @@ kable_w(tibble::tribble(
 
 For each residential subzone, we count the OSM facilities of each category within 1 km of its centre, in a straight line. The straight line is a known simplification: people walk along streets and paths, so a 1 km circle reaches further than a 1 km walk. We keep it because it is transparent and needs no network model, and we test how much the radius matters.
 
-The counts differ in scale between categories, so each count is put on its own 0–100 scale:
+The counts differ in scale between categories, so each count is put on its own 0–100 scale. For subzone $i$ and category $c$, with $n_{ic}$ facilities within 1 km of the centre,
 
-  category score = 100 · log(1 + count) / max, where max is the largest log(1 + count) over the residential subzones.
+$$s_{ic} = 100 \cdot \frac{\log(1 + n_{ic})}{\max_j \, \log(1 + n_{jc})},$$
 
-The logarithm compresses the long upper tail, so one very dense centre does not flatten every other subzone towards zero. The composite score is the sum of the six category scores, each weighted by its share of household spending (Table 2).
+where the maximum runs over the residential subzones $j$. The logarithm compresses the long upper tail, so one very dense centre does not flatten every other subzone towards zero. The composite score weights the six category scores by each category's share of household spending, $w_c$ (Table 2):
+
+$$S_i = \sum_{c} w_c \, s_{ic}, \qquad \sum_c w_c = 1.$$
 
 Three variants test the design choices: equal weights, an 800 m radius and a 1.2 km radius. Each is compared with the main score by Spearman's rank correlation, which compares the two rankings rather than the scores [@spearman1904].
 
