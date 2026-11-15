@@ -1,6 +1,6 @@
 # Data
 
-All data are open. Table 1 lists the sources. Every raw file is stored in the repository byte for byte and logged with its URL, download date, licence and md5 checksum in `docs/data_log.md`, so the analysis does not depend on a fresh download. All layers are projected to SVY21 (EPSG:3414), so distances are in metres, and spatial operations use R's sf package [@pebesma2018sf].
+All data are open. Table 1 lists the sources. Every raw file is stored in the repository byte for byte and logged with its URL, download date, licence and MD5 checksum in `docs/data_log.md`, so the analysis does not depend on a fresh download. All layers are projected to SVY21 (EPSG:3414), so distances are in metres, and spatial operations use R's sf package [@pebesma2018sf].
 
 ```{r tab-sources}
 kable_w(tibble::tribble(
@@ -11,7 +11,7 @@ kable_w(tibble::tribble(
   "Residential buildings", "OpenStreetMap, same snapshot", "Where residents live in each subzone",
   "Household spending", "SingStat Household Expenditure Survey 2023 [@singstat2024hes]", "Category weights",
   "Licensed preschools", "ECDA child care and kindergarten listings [@ecda2026]", "Completeness benchmark for OSM",
-  "CHAS clinics", "Ministry of Health via data.gov.sg", "Supplementary completeness benchmark",
+  "CHAS clinics", "Ministry of Health CHAS clinic list [@moh2024chas]", "Supplementary completeness benchmark",
   "Rail stations", "URA Master Plan 2019 rail station layer [@ura2019mp]", "Distance to rail (Q2)",
   "Town maturity", "Hand-built from HDB's mature/non-mature list [@hdb2024framework]", "Town groups (Q3, coverage test)"
 ), widths = c(2.2, 4, 3.3), caption = "Table 1. Data sources. Government data are under the Singapore Open Data Licence; OSM under the Open Database Licence.")
@@ -42,9 +42,13 @@ kable_w(
 
 ## Where residents live
 
-A polygon's centroid can fall in a reservoir or outside an L-shaped subzone, and access measured from there says little about residents. Each subzone's centre is therefore the floor-area-weighted mean of its OSM residential buildings, weighted by footprint × storeys. Worker dormitories are excluded, because the census counts only residents. Every residential subzone has such a centre (Figure 1).
+A polygon's centroid can fall in a reservoir or outside an L-shaped subzone, and access measured from there says little about residents. Each subzone's centre is therefore the floor-area-weighted mean of its OSM residential buildings $b$, each represented by a point $\mathbf{x}_b$ inside its footprint:
 
-```{r fig-centres, fig.cap = "Figure 1. Subzone centres used for the 1 km count: floor-area-weighted means of residential buildings (blue), or a point inside the polygon where no residential building is mapped (orange; only non-residential subzones).", out.width = "85%"}
+$$\bar{\mathbf{x}} = \frac{\sum_b w_b \, \mathbf{x}_b}{\sum_b w_b}, \qquad w_b = \text{footprint area}_b \times \text{storeys}_b.$$
+
+A building without a storey tag takes the median for the same kind of building (house or block) in its planning area. A centre that falls outside its own subzone, for example between two estates on either side of a park, is moved to the nearest residential building inside it. Worker dormitories are excluded, because the census counts only residents. Every residential subzone has such a centre (Figure 1).
+
+```{r fig-centres, fig.cap = "Figure 1. Subzone centres used for the 1 km count: floor-area-weighted means of residential buildings (blue), or a point inside the polygon where no residential building is mapped (orange; only non-residential subzones).", out.width = "80%"}
 knitr::include_graphics(fig("score_centres_map.png"))
 ```
 
@@ -54,4 +58,4 @@ Census 2020 gives each subzone's residents by age and by dwelling type. Elderly 
 
 ## Completeness benchmark
 
-The ECDA listings of child care centres and kindergartens hold `r num(e_rec$n_reference)` licensed preschools, with names, postcodes and coordinates. Preschools are the only category with a near-complete official register, which makes them the benchmark for OSM's completeness. The `r num(rec$n_reference[grepl("CHAS", rec$set) & rec$variant == "strict"])` CHAS clinics are a second, supplementary benchmark; the register was last updated in June 2024 and covers only clinics in the subsidy scheme.
+The ECDA listings of childcare centres and kindergartens hold `r num(e_rec$n_reference)` licensed preschools, with names, postcodes and coordinates. Preschools are the only category with a near-complete official register, which makes them the benchmark for OSM's completeness. The `r num(rec$n_reference[grepl("CHAS", rec$set) & rec$variant == "strict"])` CHAS clinics are a second, supplementary benchmark; the register was last updated in June 2024 and covers only clinics in the subsidy scheme.

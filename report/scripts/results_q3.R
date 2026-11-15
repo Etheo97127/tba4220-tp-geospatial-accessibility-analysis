@@ -1,7 +1,8 @@
 # report/scripts/results_q3.R ---------------------------------------------------
 # Values the Q3 parts of Methods and Analysis and the Conclusions quote: the k
-# choice and its no-cluster null, stability, the two block tests, and what the
-# town-group test leaves out.
+# choice and its no-cluster null, stability, the town-group test and what that
+# test leaves out. The pipeline's H0(b) residual test is switched off (its groups
+# are cut by score, so it rejects by construction), so q3_tests.csv holds H0(a) only.
 
 ck    <- tab("q3_choose_k.csv")
 nul   <- tab("q3_null_test.csv")
@@ -9,12 +10,10 @@ stab  <- tab("q3_stability.csv")
 tests <- tab("q3_tests.csv")
 mix   <- tab("q3_type_mix.csv")
 types <- tab("q3_types.csv")
-rbt   <- tab("q3_residual_by_type.csv")
 
 k     <- nul$k_chosen
 sil_k <- ck$silhouette[ck$k == k]; sil_3 <- ck$silhouette[ck$k == 3]
-ta    <- tests[grepl("H0\\(a\\)", tests$hypothesis), ]
-tb    <- tests[grepl("H0\\(b\\)", tests$hypothesis), ]
+ta    <- tests[grepl("H0\\(a\\)", tests$hypothesis), ]   # the town-group test
 share <- function(m, cl) mix$share[mix$maturity == m & mix$cluster == cl]
 low   <- types$cluster[grepl("^Low", types$name)]
 high  <- types$cluster[grepl("^High", types$name)]

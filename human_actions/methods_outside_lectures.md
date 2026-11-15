@@ -78,18 +78,18 @@ Getis-Ord Gi* was dropped (decision 10): it repeats LISA's clusters and cannot s
 | Spatial lag model with impacts | Not taught | `04_spatial_model.R` | A subzone's score depends on its neighbours' scores; effects are read as total impacts (direct plus spillover) | Fits best (AIC 1,468 against 1,485 for error and 1,525 for OLS) | LeSage & Pace (2009) |
 | Akaike information criterion (AIC) | Not taught | `04_spatial_model.R` | Compares models by fit, penalised for the number of parameters; lower is better | Picks between OLS, the error and the lag model alongside the LM tests | Akaike (1974) |
 | Spatial error model | Not taught | `04_spatial_model.R` | Regression whose errors may correlate between neighbours | The plan's original choice; reported to show the conclusion holds | Anselin (1988) |
-| R² share for density; reduced-form residual | Not taught | `05_handoff.R` | Density's share of explained variance decides raw vs adjusted scores for Q3 (decision 1). The residual is the score minus what the predictors alone imply | Hand-offs to Q3 | LeSage & Pace (2009) |
+| R² share for density | Not taught | `05_handoff.R` | Density's share of explained variance decides raw vs adjusted scores for Q3 (decision 1). The reduced-form residual, which fed Q3's H₀(b), is switched off | Hand-off to Q3 | LeSage & Pace (2009) |
 
 ### Q3: neighbourhood types (Track D)
 
 | Method | Scope | Where | What it means | Why we use it | Cite |
 |---|---|---|---|---|---|
 | k-means on z-scores | Extends L4 | `R/06_q3_typology/02_choose_k.R` | L4 used k-means only to bin map colours (`style = "kmeans"`). Here it groups subzones by their six-category profile; z-scores give each category equal weight | The proposal's clustering method | Hartigan & Wong (1979) |
-| Principal component analysis (report only) | Not taught | `report/sections/05_q3_typology.Rmd` | Finds the single direction along which the six scores vary most | Shows the scores lie on one access axis (70% of the variance), which explains the no-cluster result | James et al. (2021) |
+| Principal component analysis (report only) | Not taught | `report/scripts/results_q3.R` (reported in Analysis 5.5) | Finds the single direction along which the six scores vary most | Shows the scores lie on one access axis (70% of the variance), which explains the no-cluster result | James et al. (2021) |
 | Elbow and silhouette | Not taught | `02_choose_k.R` | Elbow: where more groups stop reducing within-group spread. Silhouette: how much better each subzone fits its own group than the next | Chooses k by a fixed rule | Rousseeuw (1987) |
 | No-cluster null (parametric bootstrap) | Extends L7–L8 | `02_choose_k.R` | The same logic as L7's CSR envelope or L8's shuffled maps: rerun the k choice on 200 simulated single clouds with no groups and see whether the real data separate better | Silhouette always picks some k ≥ 2. Here p = 0.47: one gradient, not discrete types | Tibshirani, Walther & Hastie (2001) |
 | Spatial block bootstrap + Jaccard | Not taught | `03_stability.R` | Resample whole planning-area blocks, re-cluster, measure each group's overlap with the original (≥ 0.75 stable) | Neighbours are near-duplicates (Q1), so resampling single subzones would overstate stability | Künsch (1989); Hennig (2007) |
-| Block permutation tests (χ² and F statistics) | Extends L8 | `04_tests.R` | L8's permutation idea, with whole blocks shuffled (H₀(a)) or values shuffled within blocks (H₀(b)) | Neighbours are not independent, so textbook χ² and F p-values would be too small (decisions 5 and 12) | Rice (2007) for the statistics; Good (2005) for the permutation |
+| Block permutation test (χ² statistic) | Extends L8 | `04_tests.R` | L8's permutation idea, with town labels shuffled between whole blocks (H₀(a)). The F test of H₀(b), with residuals shuffled within blocks, is switched off | Neighbours are not independent, so the textbook χ² p-value would be too small (decision 12) | Rice (2007) for the statistics; Good (2005) for the permutation |
 
 ## Packages outside the course list
 

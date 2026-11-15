@@ -2,15 +2,16 @@
 # Everything Q3 clusters and tests on, one row per residential subzone: the six
 # category scores (raw or density-adjusted, as Q2's call under decision 1 says),
 # z-scored over the residential set so every category weighs the same in the
-# distance; the resampling block (H3); the town group (H1, decision 6); and the
-# Q2 residual (H7).
+# distance; the resampling block (H3); and the town group (H1, decision 6).
+# The Q2 residual (H7) fed H0(b), which is switched off (2026-11-15; see
+# 04_tests.R): its lines are kept as comments marked "[H0(b) off]".
 
 source("R/00_setup.R")
 
 score    <- readRDS(file.path(DIR_PROC, "score_subzone.rds")) %>% st_drop_geometry()
 res      <- read_csv(file.path(DIR_PROC, "residential_set.csv"), show_col_types = FALSE)
 blocks   <- read_csv(file.path(DIR_PROC, "q1_blocks.csv"), show_col_types = FALSE)
-resid    <- read_csv(file.path(DIR_PROC, "q2_residuals.csv"), show_col_types = FALSE)
+# [H0(b) off] resid    <- read_csv(file.path(DIR_PROC, "q2_residuals.csv"), show_col_types = FALSE)
 adjusted <- read_csv(file.path(DIR_PROC, "q2_adjusted_scores.csv"), show_col_types = FALSE)
 cluster_on <- read_csv(file.path(DIR_TAB, "q2_density_share.csv"), show_col_types = FALSE)$q3_clusters_on
 maturity <- read_csv(file.path(DIR_EXT, "town_maturity.csv"), show_col_types = FALSE)
@@ -35,7 +36,7 @@ dat <- res %>% filter(residential) %>% select(subzone_c) %>%
   left_join(blocks, by = "subzone_c") %>%
   left_join(pa, by = "subzone_c") %>%
   left_join(maturity %>% select(pln_area_n, maturity), by = "pln_area_n") %>%
-  left_join(resid %>% select(subzone_c, residual), by = "subzone_c") %>%
+# [H0(b) off]   left_join(resid %>% select(subzone_c, residual), by = "subzone_c") %>%
   arrange(subzone_c)
 stopifnot(nrow(dat) == sum(res$residential), !anyNA(dat))
 

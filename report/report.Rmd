@@ -9,6 +9,8 @@ output:
     toc_depth: 2
     number_sections: true
     fig_caption: true
+    reference_docx: scripts/reference.docx    # pandoc's default styles plus "Table Text"
+    pandoc_args: ["--lua-filter", "scripts/keep_tables.lua"]   # keeps each table on one page
 bibliography: references.bib
 link-citations: true
 ---

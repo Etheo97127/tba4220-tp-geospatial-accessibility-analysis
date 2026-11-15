@@ -9,26 +9,27 @@ kable_w(tibble::tribble(
   "Coverage", "Missed preschools cluster no more than preschools do", "Random labelling with cross-K, 999 simulations", "—",
   "Q1", "Moran's I = 0, per category and composite", "Global Moran's I, 999 permutations; LISA, 9,999", "201 local tests: Benjamini-Hochberg",
   "Q2", "Elderly share and housing mix do not lower the score (b ≥ 0)", "One-sided t-test in OLS, spatial lag and error models", "12 category tests: Holm",
-  "Q3 (a)", "The type mix is the same in mature and non-mature towns", "χ² with town labels permuted between whole blocks, 999 draws", "Spatial dependence: block permutation",
-  "Q3 (b)", "Type membership is unrelated to Q2's residuals", "F with residuals permuted within blocks, 999 draws", "Spatial dependence: block permutation"
+  "Q3", "The type mix is the same in mature and non-mature towns", "χ² with town labels permuted between whole blocks, 999 draws", "Spatial dependence: block permutation"
 ), widths = c(1.4, 3.1, 3.1, 2.5), caption = "Table 3. Hypotheses and tests.")
 ```
 
 ## Access score
 
-For each residential subzone we count the OSM facilities of each category within 1 km of its centre, in a straight line. The straight line is a known simplification: people walk along streets and paths, so a 1 km circle reaches further than a 1 km walk. We keep it because it is transparent and needs no network model, and we test how much the radius matters.
+For each residential subzone, we count the OSM facilities of each category within 1 km of its centre, in a straight line. The straight line is a known simplification: people walk along streets and paths, so a 1 km circle reaches further than a 1 km walk. We keep it because it is transparent and needs no network model, and we test how much the radius matters.
 
-The counts differ in scale between categories, so each count is put on its own 0–100 scale:
+The counts differ in scale between categories, so each count is put on its own 0–100 scale. For subzone $i$ and category $c$, with $n_{ic}$ facilities within 1 km of the centre,
 
-  category score = 100 · log(1 + count) / max, where max is the largest log(1 + count) over the residential subzones.
+$$s_{ic} = 100 \cdot \frac{\log(1 + n_{ic})}{\max_j \, \log(1 + n_{jc})},$$
 
-The logarithm compresses the long upper tail, so one very dense centre does not flatten every other subzone towards zero. The composite score is the sum of the six category scores, each weighted by its share of household spending (Table 2).
+where the maximum runs over the residential subzones $j$. The logarithm compresses the long upper tail, so one very dense centre does not flatten every other subzone towards zero. The composite score weights the six category scores by each category's share of household spending, $w_c$ (Table 2):
+
+$$S_i = \sum_{c} w_c \, s_{ic}, \qquad \sum_c w_c = 1.$$
 
 Three variants test the design choices: equal weights, an 800 m radius and a 1.2 km radius. Each is compared with the main score by Spearman's rank correlation, which compares the two rankings rather than the scores [@spearman1904].
 
 ## OpenStreetMap completeness check
 
-**Matching.** Each ECDA preschool is matched to an OSM preschool within 50 m that has a similar name or the same postcode. Name similarity uses the Jaro-Winkler score, which is close to 1 for near-identical spellings and tolerates typos [@winkler1990]. An unnamed OSM preschool within 30 m also counts. Matching is one to one, using the Hungarian algorithm, which picks the set of pairs with the best total score, so no OSM feature is claimed twice [@kuhn1955]. Recall is the share of ECDA preschools matched, with a Wilson interval, which stays sensible for proportions near 0 [@wilson1927].
+**Matching.** Each ECDA preschool is matched to an OSM preschool within 50 m that has a similar name or the same postcode. Name similarity uses the Jaro-Winkler score, which is close to 1 for near-identical spellings and tolerates typos [@winkler1990]. An unnamed OSM preschool within 30 m also counts. Matching is one-to-one, using the Hungarian algorithm, which picks the set of pairs with the best total score, so no OSM feature is claimed twice [@kuhn1955]. Recall is the share of ECDA preschools matched, with a Wilson interval, which stays sensible for proportions near 0 [@wilson1927].
 
 **Validation.** A stratified sample of `r nrow(verdicts)` matched and unmatched pairs was checked by hand against the OSM database, OpenStreetMap's place search and operators' web pages. The checked sample gives a false-match rate and a false-miss rate. Recall is then corrected for both, and the corrected range takes each rate at the ends of its Wilson interval.
 
@@ -65,7 +66,7 @@ Predictors are standardised, so each coefficient is in score points per standard
 
 The Akaike information criterion, which trades fit against the number of parameters [@akaike1974], is a second check. In a lag model a coefficient is not a marginal effect, because a change in one subzone spills over to its neighbours and back. We therefore report total impacts [@lesage2009]: the change in the average score if a predictor rose by one SD in every subzone at once, spillovers included.
 
-**Hand-offs to Q3.** Density's share of the model's explanatory power is the R² of density alone divided by the full model's R². If it exceeded 0.5, a threshold fixed in advance, Q3 would cluster on density-adjusted scores; otherwise on the raw scores. The model's residuals, each subzone's score minus what the five predictors alone imply, go to Q3 for a test of under-service.
+**Hand-off to Q3.** Density's share of the model's explanatory power is the R² of density alone divided by the full model's R². If it exceeded 0.5, a threshold fixed in advance, Q3 would cluster on density-adjusted scores; otherwise on the raw scores.
 
 ## Q3: neighbourhood types
 
@@ -75,7 +76,4 @@ The Akaike information criterion, which trades fit against the number of paramet
 
 **Stability.** A spatial block bootstrap [@kunsch1989; @hennig2007] resamples Q1's planning-area blocks 200 times and re-clusters each sample. Each resampled group is matched to an original group with the Hungarian algorithm. Their overlap is the Jaccard index: subzones in both groups divided by subzones in either. A group is stable if its mean Jaccard is at least 0.75.
 
-**Tests.** Neighbouring subzones are not independent, so textbook χ² and F p-values would be too small. Both tests are therefore permutation tests [@good2005] that respect the blocks:
-
-- **H₀(a)**: Pearson's χ² for the table of type by town group, which grows as the two mixes diverge [@rice2007]. Town labels are permuted between whole blocks, since the label is set by planning area and shuffling within a block would change nothing.
-- **H₀(b)**: the one-way analysis-of-variance F ratio of Q2's residuals between types [@rice2007], with residuals permuted within blocks.
+**Test.** H₀ is tested with Pearson's χ² for the table of type by town group, which grows as the two mixes diverge [@rice2007]. Neighbouring subzones are not independent, so the textbook χ² p-value would be too small. The test is therefore a permutation test [@good2005] that respects the blocks: town labels are permuted between whole blocks, since the label is set by planning area and shuffling within a block would change nothing.

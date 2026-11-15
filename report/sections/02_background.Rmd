@@ -16,7 +16,7 @@ OpenStreetMap (OSM) is volunteered geographic information: its completeness depe
 
 ## Neighbourhood typologies
 
-Neighbourhood typologies are commonly built by clustering areas on several indicators at once, for example the k-means classification of US census tracts by @spielman2015. A clustering algorithm always returns groups, however, so a typology needs evidence that the groups are more than a cut through continuous variation. When the areas are spatially dependent, that evidence must come from resampling methods that respect the dependence [@kunsch1989].
+Neighbourhood typologies are commonly built by clustering areas on several indicators at once, for example, the k-means classification of US census tracts by @spielman2015. A clustering algorithm always returns groups, however, so a typology needs evidence that the groups are more than a cut through continuous variation. When the areas are spatially dependent, that evidence must come from resampling methods that respect the dependence [@kunsch1989].
 
 ## Conceptual framework
 

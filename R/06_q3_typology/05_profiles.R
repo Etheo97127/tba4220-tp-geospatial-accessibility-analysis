@@ -2,7 +2,8 @@
 # D6: what each stable type looks like. Profile = mean z-score per category.
 # Names come from a fixed rule, not from looking at the map: the overall level
 # (mean z above +0.5 "High-access", below -0.5 "Low-access", else "Mid-access";
-# not "under-served", which the plan reserves for a negative Q2 residual)
+# not "under-served", which the plan reserved for a negative Q2 residual, a
+# test now switched off)
 # plus any category standing more than 0.5 SD above or below the type's own
 # mean. Unstable types are reported as unstable, not named. When 02's null test
 # finds no discrete structure, the groups are named as ends or bands of one
