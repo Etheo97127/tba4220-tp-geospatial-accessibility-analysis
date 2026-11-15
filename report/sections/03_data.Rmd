@@ -11,7 +11,7 @@ kable_w(tibble::tribble(
   "Residential buildings", "OpenStreetMap, same snapshot", "Where residents live in each subzone",
   "Household spending", "SingStat Household Expenditure Survey 2023 [@singstat2024hes]", "Category weights",
   "Licensed preschools", "ECDA child care and kindergarten listings [@ecda2026]", "Completeness benchmark for OSM",
-  "CHAS clinics", "Ministry of Health via data.gov.sg", "Supplementary completeness benchmark",
+  "CHAS clinics", "Ministry of Health CHAS clinic list [@moh2024chas]", "Supplementary completeness benchmark",
   "Rail stations", "URA Master Plan 2019 rail station layer [@ura2019mp]", "Distance to rail (Q2)",
   "Town maturity", "Hand-built from HDB's mature/non-mature list [@hdb2024framework]", "Town groups (Q3, coverage test)"
 ), widths = c(2.2, 4, 3.3), caption = "Table 1. Data sources. Government data are under the Singapore Open Data Licence; OSM under the Open Database Licence.")
