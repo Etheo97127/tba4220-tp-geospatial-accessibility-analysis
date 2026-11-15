@@ -22,6 +22,7 @@ report/*.html
 report/*.docx
 report/*.tex
 report/*.log
+report/*.pptx
 
 # renv (commit renv.lock, not the library)
 renv/library/
@@ -29,7 +30,7 @@ renv/staging/
 renv/local/
 
 # Data: raw, external and processed are committed; interim is regenerated
-data/output/interim/
+data/interim/
 *.osm.pbf
 *.gpkg-journal
 
