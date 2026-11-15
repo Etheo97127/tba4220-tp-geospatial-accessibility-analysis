@@ -1,8 +1,8 @@
 # report/scripts/results_q3.R ---------------------------------------------------
 # Values the Q3 parts of Methods and Analysis and the Conclusions quote: the k
 # choice and its no-cluster null, stability, the town-group test and what that
-# test leaves out. The pipeline also writes an H0(b) residual test, which the
-# report does not use: its groups are cut by score, so it rejects by construction.
+# test leaves out. The pipeline's H0(b) residual test is switched off (its groups
+# are cut by score, so it rejects by construction), so q3_tests.csv holds H0(a) only.
 
 ck    <- tab("q3_choose_k.csv")
 nul   <- tab("q3_null_test.csv")
