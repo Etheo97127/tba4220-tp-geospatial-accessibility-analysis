@@ -1,6 +1,6 @@
 # Data
 
-All data are open. Table 1 lists the sources. Every raw file is stored in the repository byte for byte and logged with its URL, download date, licence and md5 checksum in `docs/data_log.md`, so the analysis does not depend on a fresh download. All layers are projected to SVY21 (EPSG:3414), so distances are in metres, and spatial operations use R's sf package [@pebesma2018sf].
+All data are open. Table 1 lists the sources. Every raw file is stored in the repository byte for byte and logged with its URL, download date, licence and MD5 checksum in `docs/data_log.md`, so the analysis does not depend on a fresh download. All layers are projected to SVY21 (EPSG:3414), so distances are in metres, and spatial operations use R's sf package [@pebesma2018sf].
 
 ```{r tab-sources}
 kable_w(tibble::tribble(
@@ -54,4 +54,4 @@ Census 2020 gives each subzone's residents by age and by dwelling type. Elderly 
 
 ## Completeness benchmark
 
-The ECDA listings of child care centres and kindergartens hold `r num(e_rec$n_reference)` licensed preschools, with names, postcodes and coordinates. Preschools are the only category with a near-complete official register, which makes them the benchmark for OSM's completeness. The `r num(rec$n_reference[grepl("CHAS", rec$set) & rec$variant == "strict"])` CHAS clinics are a second, supplementary benchmark; the register was last updated in June 2024 and covers only clinics in the subsidy scheme.
+The ECDA listings of childcare centres and kindergartens hold `r num(e_rec$n_reference)` licensed preschools, with names, postcodes and coordinates. Preschools are the only category with a near-complete official register, which makes them the benchmark for OSM's completeness. The `r num(rec$n_reference[grepl("CHAS", rec$set) & rec$variant == "strict"])` CHAS clinics are a second, supplementary benchmark; the register was last updated in June 2024 and covers only clinics in the subsidy scheme.

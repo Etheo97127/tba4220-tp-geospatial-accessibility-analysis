@@ -13,7 +13,7 @@ The first rebuilds everything under `data/output/` in about one minute on a lapt
 
 **What makes the run repeatable.**
 
-- **Fixed inputs.** The raw data are committed byte for byte under `data/input/raw/`, with their URLs, download dates and md5 checksums in `docs/data_log.md`, so every run reads the same OpenStreetMap snapshot. The download scripts (`R/01_prep/00_fetch_*.R`) are run by hand only to refresh the data, never by the pipeline.
+- **Fixed inputs.** The raw data are committed byte for byte under `data/input/raw/`, with their URLs, download dates and MD5 checksums in `docs/data_log.md`, so every run reads the same OpenStreetMap snapshot. The download scripts (`R/01_prep/00_fetch_*.R`) are run by hand only to refresh the data, never by the pipeline.
 - **Fixed randomness.** One seed (`SEED <- 4220` in `R/00_setup.R`) is reset before every sampling, permutation and bootstrap, so repeated runs give identical tables.
 - **One place for decisions.** Every design constant, such as the 1 km radius, the 1,000-resident cut-off, the 0.5 density threshold and the permutation counts, is set once in `R/00_setup.R`, tagged with the decision that fixed it.
 - **Outputs checked into the repository.** `data/output/tables/`, `figures/` and `processed/` are committed, so a rerun that changes any result shows up as a difference in version control. A clean rerun of the current pipeline leaves all of them unchanged.

@@ -5,7 +5,7 @@
 The three questions support that reading from different sides.
 
 - **Q1** shows the gradient is spatial. Every category clusters (Moran's I `r num(min(mi$I_queen), 2)`–`r num(max(mi$I_queen), 2)`), with hot spots in the centre, as central place theory expects. Education and recreation also have hot spots in the north-east, partly where OSM maps best. No subzone is an isolated outlier.
-- **Q2** shows the gradient is not just density, which explains about a third of the model (share `r num(dens$density_share, 2)`). Distance to rail matters. The expected equity pattern does not appear: we find no evidence that subzones with more elderly residents or more small HDB flats have lower access once location is held fixed.
+- **Q2** shows the gradient is not just density, which explains about a third of the model (share `r num(dens$density_share, 2)`). Distance to rail matters. The expected equity pattern does not appear: we find no evidence that subzones with more elderly residents or more residents in small HDB flats have lower access once location is held fixed.
 - **Q3** turns those two findings into the answer above.
 
 **For planning**, the useful unit is the low-access end of the gradient, which spans both town groups. Town age alone is not a reliable guide to it, and a target such as the 20-minute town is better tracked by how much lies within reach than by classifying towns into types.

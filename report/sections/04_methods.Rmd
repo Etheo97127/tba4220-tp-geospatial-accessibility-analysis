@@ -16,7 +16,7 @@ kable_w(tibble::tribble(
 
 ## Access score
 
-For each residential subzone we count the OSM facilities of each category within 1 km of its centre, in a straight line. The straight line is a known simplification: people walk along streets and paths, so a 1 km circle reaches further than a 1 km walk. We keep it because it is transparent and needs no network model, and we test how much the radius matters.
+For each residential subzone, we count the OSM facilities of each category within 1 km of its centre, in a straight line. The straight line is a known simplification: people walk along streets and paths, so a 1 km circle reaches further than a 1 km walk. We keep it because it is transparent and needs no network model, and we test how much the radius matters.
 
 The counts differ in scale between categories, so each count is put on its own 0–100 scale:
 
@@ -28,7 +28,7 @@ Three variants test the design choices: equal weights, an 800 m radius and a 1.2
 
 ## OpenStreetMap completeness check
 
-**Matching.** Each ECDA preschool is matched to an OSM preschool within 50 m that has a similar name or the same postcode. Name similarity uses the Jaro-Winkler score, which is close to 1 for near-identical spellings and tolerates typos [@winkler1990]. An unnamed OSM preschool within 30 m also counts. Matching is one to one, using the Hungarian algorithm, which picks the set of pairs with the best total score, so no OSM feature is claimed twice [@kuhn1955]. Recall is the share of ECDA preschools matched, with a Wilson interval, which stays sensible for proportions near 0 [@wilson1927].
+**Matching.** Each ECDA preschool is matched to an OSM preschool within 50 m that has a similar name or the same postcode. Name similarity uses the Jaro-Winkler score, which is close to 1 for near-identical spellings and tolerates typos [@winkler1990]. An unnamed OSM preschool within 30 m also counts. Matching is one-to-one, using the Hungarian algorithm, which picks the set of pairs with the best total score, so no OSM feature is claimed twice [@kuhn1955]. Recall is the share of ECDA preschools matched, with a Wilson interval, which stays sensible for proportions near 0 [@wilson1927].
 
 **Validation.** A stratified sample of `r nrow(verdicts)` matched and unmatched pairs was checked by hand against the OSM database, OpenStreetMap's place search and operators' web pages. The checked sample gives a false-match rate and a false-miss rate. Recall is then corrected for both, and the corrected range takes each rate at the ends of its Wilson interval.
 
