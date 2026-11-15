@@ -3,7 +3,9 @@
 #   Rscript report/scripts/render.R
 # Rscript does not see the pandoc that RStudio bundles, so point rmarkdown at it
 # when no system pandoc is on PATH. Word, not PDF: no LaTeX is needed, and the
-# proposal was submitted as .docx.
+# proposal was submitted as .docx. scripts/reference.docx is pandoc's default
+# reference document with one added paragraph style, "Table Text" (Compact plus
+# keep-with-next), which scripts/keep_tables.lua applies to table cells.
 
 RSTUDIO_PANDOC <- c("C:/Program Files/RStudio/resources/app/bin/quarto/bin/tools",
                     "/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools",

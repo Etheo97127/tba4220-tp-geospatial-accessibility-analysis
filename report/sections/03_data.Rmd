@@ -48,7 +48,7 @@ $$\bar{\mathbf{x}} = \frac{\sum_b w_b \, \mathbf{x}_b}{\sum_b w_b}, \qquad w_b =
 
 A building without a storey tag takes the median for the same kind of building (house or block) in its planning area. A centre that falls outside its own subzone, for example between two estates on either side of a park, is moved to the nearest residential building inside it. Worker dormitories are excluded, because the census counts only residents. Every residential subzone has such a centre (Figure 1).
 
-```{r fig-centres, fig.cap = "Figure 1. Subzone centres used for the 1 km count: floor-area-weighted means of residential buildings (blue), or a point inside the polygon where no residential building is mapped (orange; only non-residential subzones).", out.width = "85%"}
+```{r fig-centres, fig.cap = "Figure 1. Subzone centres used for the 1 km count: floor-area-weighted means of residential buildings (blue), or a point inside the polygon where no residential building is mapped (orange; only non-residential subzones).", out.width = "80%"}
 knitr::include_graphics(fig("score_centres_map.png"))
 ```
 
