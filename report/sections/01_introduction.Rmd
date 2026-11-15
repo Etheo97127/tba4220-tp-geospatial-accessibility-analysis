@@ -9,7 +9,7 @@ The "worth" of a service can be defined in several ways. A needs-based definitio
 Three questions build toward that answer, one per analysis. Each one fixes a rule that the next must follow:
 
 - **Q1 (spatial structure).** How is each category structured in space? This governs how Q3 must resample.
-- **Q2 (drivers).** What explains access, and how much of it is simply population density? This decides whether Q3 must remove density first.
+- **Q2 (drivers).** What explains access, and how much of it is simply population density? Its answer decides whether Q3 clusters on raw or density-adjusted scores.
 - **Q3 (types).** What kinds of neighbourhoods exist, and do mature and non-mature towns have the same ones?
 
 All three rest on an access score for Singapore's `r n_res` residential subzones. A check of how completely OpenStreetMap maps Singapore comes first, because every later result depends on it.
