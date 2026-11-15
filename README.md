@@ -95,7 +95,9 @@ docs/                   proposal, consideration (brief + decisions), course know
 
 1. Clone, then open `tba4220-tp-sg-geospatial-accessibility-analysis.Rproj` in RStudio
    (the working directory must be the repo root).
-2. Install packages: `sf dplyr tidyr stringr readr jsonlite ggplot2 scales stringdist clue binom pwr spatstat spdep spatialreg tmap cluster factoextra osmdata rmarkdown knitr`.
+2. Install packages (R 4.6; tested on 4.6.1):
+   `install.packages(c("sf", "dplyr", "tidyr", "stringr", "readr", "jsonlite", "ggplot2", "scales", "stringdist", "clue", "binom", "pwr", "spatstat", "spdep", "spatialreg", "cluster", "rmarkdown", "knitr"))`.
+   These are exactly the packages the scripts load; MASS and tools ship with R.
 3. `Rscript R/run_all.R` rebuilds everything under `data/output/`.
 4. `Rscript report/scripts/render.R` writes `report/report.docx` (it finds the pandoc bundled with RStudio; or knit `report/report.Rmd` in RStudio).
 5. `cd report/scripts && npm install && npm run build` writes `report/group3_project_slides.pptx`

@@ -9,7 +9,7 @@ Rscript report/scripts/render.R
 
 The first rebuilds everything under `data/output/` in about one minute on a laptop. The second knits this report to `report/report.docx`. It finds the pandoc that ships with RStudio when none is on the path; knitting `report/report.Rmd` in RStudio works too.
 
-**Requirements.** R 4.6 (tested on `r R.version$version.string`) with sf, dplyr, tidyr, stringr, readr, jsonlite, ggplot2, scales, stringdist, clue, binom, pwr, spatstat, spdep, spatialreg, tmap, cluster, rmarkdown and knitr. No API key or download is needed.
+**Requirements.** R 4.6 (tested on `r R.version$version.string`) with sf, dplyr, tidyr, stringr, readr, jsonlite, ggplot2, scales, stringdist, clue, binom, pwr, spatstat, spdep, spatialreg, cluster, rmarkdown and knitr (MASS and tools ship with R). No API key or download is needed.
 
 **What makes the run repeatable.**
 
